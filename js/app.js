@@ -976,9 +976,46 @@ function initWhatsAppWidget() {
 }
 
 // ============================================================================
+// DARK / LIGHT THEME TOGGLE (Persisted via localStorage)
+// ============================================================================
+function initThemeToggle() {
+  const btn = document.getElementById('themeToggleBtn');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (mode, announce = false) => {
+    const safeMode = mode === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = safeMode;
+    try {
+      localStorage.setItem('ndrcomp_theme', safeMode);
+    } catch {
+      // Ignore storage restrictions
+    }
+    if (btn) {
+      const isLight = safeMode === 'light';
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('aria-label', isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
+      btn.title = isLight ? 'Ganti ke Mode Gelap' : 'Ganti ke Mode Terang';
+    }
+    if (metaTheme) {
+      metaTheme.setAttribute('content', safeMode === 'light' ? '#eef3f9' : '#070f18');
+    }
+    if (announce) {
+      showToast(safeMode === 'light' ? 'Mode Terang diaktifkan ☀️' : 'Mode Gelap diaktifkan 🌙');
+    }
+  };
+
+  applyTheme(document.documentElement.dataset.theme || 'dark', false);
+  btn?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(next, true);
+  });
+}
+
+// ============================================================================
 // BOOTSTRAP
 // ============================================================================
 function init() {
+  initThemeToggle();
   updateLiveDate();
   setInterval(updateLiveDate, 30000);
 

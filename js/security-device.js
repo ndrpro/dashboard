@@ -281,6 +281,13 @@
   }
 
   // Initialize immediately
+  try {
+    const savedTheme = localStorage.getItem('ndrcomp_theme');
+    const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+    document.documentElement.dataset.theme = initialTheme;
+  } catch {
+    document.documentElement.dataset.theme = 'dark';
+  }
   enforceFrameGuard();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', detectAndApplyDevice, { once: true });
