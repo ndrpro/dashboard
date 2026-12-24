@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="theme-color" content="#070f18">
+  <meta name="description" content="NDRComp — Dashboard penjualan & layanan pembuatan aplikasi web profesional: Bisnis & Toko, Hotel & Villa, Restoran & Cafe, Organisasi, Portal Berita, Company Profile, dan Aplikasi Web Custom.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>NDRComp — Web Application Sales Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-n.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Background Orbs & Subtle Grid -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--amber"></div>
+    <div class="ambient-orb ambient-orb--teal"></div>
+    <div class="ambient-orb ambient-orb--violet"></div>
+  </div>
+  <div class="grid-noise" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== TOP HEADER ==================== -->
+    <header class="top-header">
+      <button type="button" class="brand-group" data-go-view="beranda" aria-label="Kembali ke Beranda NDRComp">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo-n.svg" alt="Logo NDRComp inisial N" width="46" height="46">
+        </span>
+        <span class="brand-text">
+          <h1>NDRComp</h1>
+          <p>Web Apps, Simplified</p>
+        </span>
+      </button>
+
+      <div class="search-bar-wrap">
+        <div class="search-bar" role="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="globalSearch" type="search" placeholder="Cari layanan, fitur, hotel, toko, custom app..." autocomplete="off" aria-label="Cari layanan NDRComp">
+          <button type="button" class="search-filter-btn" id="quickCatalogBtn" title="Buka semua layanan" aria-label="Filter layanan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M7 12h10M10 18h4"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="searchResults" class="search-results" role="listbox" aria-label="Hasil pencarian layanan"></div>
+      </div>
+
+      <div class="header-actions">
+        <div class="notif-wrapper">
+          <button type="button" class="icon-pill-btn" id="notifBtn" aria-label="Notifikasi NDRComp" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+          <div class="notif-popover" id="notifPopover" role="dialog" aria-label="Daftar Notifikasi">
+            <h4>
+              <span>Aktivitas Terbaru</span>
+              <span class="status-pill status-pill--emerald">3 Baru</span>
+            </h4>
+            <div class="notif-item">
+              <strong>Proyek Villa Seminyak Booking</strong>
+              <span>Tahap deploy SSL &amp; optimasi Core Web Vitals selesai</span>
+            </div>
+            <div class="notif-item notif-item--emerald">
+              <strong>Audit Keamanan Lulus 100%</strong>
+              <span>Seluruh paket web app dilengkapi CSP &amp; TLS 1.3</span>
+            </div>
+            <div class="notif-item notif-item--teal">
+              <strong>Promo Kuartal Ini • Diskon 20%</strong>
+              <span>Berlaku untuk paket Bisnis &amp; Toko serta Web Custom</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="profile-chip" data-go-view="konsultasi" aria-label="Konsultasi dengan tim NDRComp">
+          <span class="profile-avatar">N</span>
+          <span class="profile-info">
+            <strong>Tim NDRComp</strong>
+            <span>Sales &amp; Architect</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== WORKSPACE BODY ==================== -->
+    <div class="workspace-body">
+      <!-- Slim Floating Vertical Navigation Rail -->
+      <nav class="side-rail" aria-label="Menu utama dashboard">
+        <button type="button" class="nav-item active" data-view="beranda" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 10v10h14V10"></path>
+          </svg>
+          <span>Beranda</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="layanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+          </svg>
+          <span>Layanan</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
+            <path d="M3 7l9 5 9-5M12 12v10"></path>
+          </svg>
+          <span>3D Studio</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="analitik">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20v-4"></path>
+          </svg>
+          <span>Analitik</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="keamanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+          <span>Keamanan</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="konsultasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Order</span>
+        </button>
+
+        <div class="nav-divider" aria-hidden="true"></div>
+
+        <button type="button" class="rail-cta" data-go-view="konsultasi" title="Buat estimasi proyek instan">
+          Mulai<br>Proyek
+        </button>
+      </nav>
+
+      <!-- ==================== MAIN STAGE ==================== -->
+      <main class="main-stage">
+        <!-- ========== VIEW 1: BERANDA (NEXHOME BENTO LAYOUT) ========== -->
+        <section id="view-beranda" class="view-panel active" aria-label="Ringkasan Dashboard NDRComp">
+          <div class="bento-home">
+            <!-- LEFT COLUMN: 3 STACKED SIGNATURE CARDS -->
+            <div class="bento-left-col">
+              <!-- Card 1: Studio Horizon Card (Twilight -> Sunset Amber) -->
+              <article class="dash-card tilt-card card-horizon">
+                <svg class="horizon-wave" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,78 C75,38 145,95 225,62 C295,32 348,68 400,45 L400,120 L0,120 Z" fill="rgba(16, 26, 46, 0.58)"/>
+                  <path d="M0,96 C90,56 175,112 268,78 C332,54 368,74 400,66 L400,120 L0,120 Z" fill="rgba(8, 16, 28, 0.78)"/>
+                </svg>
+
+                <div class="horizon-top">
+                  <span class="location-chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+                    </svg>
+                    Indonesia • Studio Aktif
+                  </span>
+                  <span id="liveDateText">Kam, 24 Des 2026</span>
+                </div>
+
+                <div class="horizon-main">
+                  <div class="horizon-3d-badge" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                      <defs>
+                        <linearGradient id="sunCube" x1="6" y1="6" x2="42" y2="42">
+                          <stop offset="0%" stop-color="#ffd58f"/>
+                          <stop offset="100%" stop-color="#ff6e24"/>
+                        </linearGradient>
+                      </defs>
+                      <polygon points="24,5 41,14.5 41,33.5 24,43 7,33.5 7,14.5" fill="url(#sunCube)" fill-opacity="0.92"/>
+                      <polygon points="24,5 41,14.5 24,24 7,14.5" fill="#fff2db" fill-opacity="0.45"/>
+                      <polygon points="24,24 41,14.5 41,33.5 24,43" fill="#b43c09" fill-opacity="0.35"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="horizon-kpi"><strong id="kpiProjects">148</strong><span>+</span></div>
+                    <div class="horizon-sub">Aplikasi Web Live &amp; Terkelola</div>
+                  </div>
+                </div>
+
+                <div class="horizon-stats">
+                  <div class="h-stat">
+                    <span class="h-stat-ico">⚡</span>
+                    <div><small>Speed</small><strong>98/100</strong></div>
+                  </div>
+                  <div class="h-stat">
+                    <span class="h-stat-ico">🛡️</span>
+                    <div><small>Uptime</small><strong>99.9%</strong></div>
+                  </div>
+                  <div class="h-stat">
+                    <span class="h-stat-ico">⭐</span>
+                    <div><small>Rating</small><strong>4.9 / 5</strong></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2: Emerald Performance & Security Gauge Card -->
+              <article class="dash-card tilt-card card-emerald">
+                <div class="card-head">
+                  <div class="card-head-title">
+                    <span class="head-icon head-icon--emerald">🛡️</span>
+                    <div>
+                      <h3>Performa &amp; Keamanan</h3>
+                      <p>Audit Sistem NDRComp</p>
+                    </div>
+                  </div>
+                  <span class="status-pill status-pill--emerald" id="securityBadge">Optimal</span>
+                </div>
+
+                <div class="emerald-body">
+                  <div class="gauge-box">
+                    <svg viewBox="0 0 160 124" aria-label="Skor Performa dan Keamanan">
+                      <defs>
+                        <linearGradient id="emeraldArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#1ac188"/>
+                          <stop offset="55%" stop-color="#52f5bc"/>
+                          <stop offset="100%" stop-color="#9effdb"/>
+                        </linearGradient>
+                        <filter id="arcGlow" x="-30%" y="-30%" width="160%" height="160%">
+                          <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                          <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                          </feMerge>
+                        </filter>
+                      </defs>
+                      <!-- Background Arc -->
+                      <path d="M22 108 A 62 62 0 1 1 138 108" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11" stroke-linecap="round"/>
+                      <!-- Active Progress Arc -->
+                      <path id="securityArcPath" d="M22 108 A 62 62 0 1 1 138 108" fill="none" stroke="url(#emeraldArcGrad)" stroke-width="11" stroke-linecap="round" filter="url(#arcGlow)" stroke-dasharray="285" stroke-dashoffset="24"/>
+                    </svg>
+                    <div class="gauge-center">
+                      <small>Skor</small>
+                      <strong id="securityScoreNum">98</strong>
+                      <span>Cepat &amp; Aman</span>
+                    </div>
+                  </div>
+
+                  <div class="spark-side">
+                    <div class="spark-metric">
+                      <small>Load Time (LCP)</small>
+                      <strong id="lcpReadout">0.6s</strong>
+                    </div>
+                    <svg class="spark-svg" viewBox="0 0 140 54" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="rgba(75,240,184,0.45)"/>
+                          <stop offset="100%" stop-color="rgba(75,240,184,0)"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,42 Q18,22 36,34 T74,20 T112,26 T140,10 L140,54 L0,54 Z" fill="url(#sparkFill)"/>
+                      <path d="M0,42 Q18,22 36,34 T74,20 T112,26 T140,10" fill="none" stroke="#4bf0b8" stroke-width="2.4" stroke-linecap="round"/>
+                      <circle cx="140" cy="10" r="3.5" fill="#9effdb"/>
+                    </svg>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3: Warm Amber Estimator Dial Card -->
+              <article class="dash-card tilt-card card-amber">
+                <svg class="amber-hills" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,58 Q100,14 210,56 T400,32 L400,100 L0,100 Z" fill="rgba(255,155,80,0.32)"/>
+                  <path d="M0,78 Q125,38 250,74 T400,52 L400,100 L0,100 Z" fill="rgba(25,14,10,0.52)"/>
+                </svg>
+
+                <div class="card-head">
+                  <div class="card-head-title">
+                    <span class="head-icon head-icon--amber">💎</span>
+                    <div>
+                      <h3>Estimasi Paket</h3>
+                      <p id="tierSubtitle">Bisnis &amp; Toko • Pro</p>
+                    </div>
+                  </div>
+                  <span class="status-pill status-pill--amber">✨ Hemat 20%</span>
+                </div>
+
+                <div class="dial-wrap">
+                  <button type="button" class="dial-btn dial-btn--minus" id="tierMinus" aria-label="Turunkan tier paket">−</button>
+
+                  <svg class="dial-svg" viewBox="0 0 220 130" aria-label="Dial Estimasi Biaya">
+                    <defs>
+                      <linearGradient id="amberDialGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ff8c3a"/>
+                        <stop offset="58%" stop-color="#ffb86c"/>
+                        <stop offset="100%" stop-color="#58e6ff"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M24 114 A 86 86 0 0 1 196 114" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="11" stroke-linecap="round"/>
+                    <path id="dialArcPath" d="M24 114 A 86 86 0 0 1 196 114" fill="none" stroke="url(#amberDialGrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="110"/>
+                    <circle id="dialKnob" cx="136" cy="31" r="8" fill="#ffffff" stroke="#ff7e33" stroke-width="3"/>
+                  </svg>
+
+                  <div class="dial-readout">
+                    <strong id="dialPrice">Rp 6,5jt</strong>
+                    <span id="dialMeta">⏱ Estimasi 12 Hari</span>
+                  </div>
+
+                  <button type="button" class="dial-btn dial-btn--plus" id="tierPlus" aria-label="Naikkan tier paket">+</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- RIGHT COLUMN: HERO 3D STAGE + 2x2 TOGGLES + SALES CHART -->
+            <div class="bento-right-col">
+              <!-- TOP HERO 3D SHOWCASE CARD -->
+              <article class="dash-card hero-showcase" id="heroShowcase">
+                <div class="hero-3d-stage" id="hero3dStage">
+                  <img id="heroMainImg" class="hero-3d-image" alt="Visual 3D layanan web NDRComp">
+                  <canvas id="heroFxCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+                </div>
+                <div class="hero-vignette" aria-hidden="true"></div>
+
+                <!-- Top Floating Pill Tabs (All 7 Web App Categories) -->
+                <div class="hero-tabs-wrap" id="heroTabs" role="tablist" aria-label="Kategori Aplikasi Web NDRComp"></div>
+
+                <!-- Holographic Nodes Connected to Central N Hub -->
+                <div class="holo-overlay" aria-label="Fitur utama layanan terpilih">
+                  <div class="holo-col holo-col--left" id="holoLeft"></div>
+                  <button type="button" class="holo-hub" id="holoHubBtn" title="Lihat detail arsitektur NDRComp">
+                    <span class="holo-hub-ring" aria-hidden="true"></span>
+                    <img src="assets/logo-n.svg" alt="NDRComp Core Hub">
+                  </button>
+                  <div class="holo-col holo-col--right" id="holoRight"></div>
+                </div>
+
+                <!-- Vertical Right-Edge Interactive Slider (3D Lighting / Depth) -->
+                <div class="hero-vertical-slider" title="Atur kedalaman &amp; intensitas visual 3D">
+                  <div style="text-align:center">
+                    <span class="slider-top-icon" aria-hidden="true">✦</span>
+                    <div class="slider-percent" id="depthPercent">78%</div>
+                  </div>
+                  <div class="v-range-track">
+                    <div class="v-range-fill" id="depthFill"></div>
+                    <input id="depthSlider" class="v-range-input" type="range" min="30" max="100" value="78" aria-label="Intensitas pencahayaan 3D">
+                  </div>
+                  <button type="button" class="slider-reset-btn" id="depthResetBtn" title="Reset visual 3D" aria-label="Reset visual">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Bottom Bar Inside Hero Card -->
+                <div class="hero-bottom-bar">
+                  <div class="hero-left-pills">
+                    <button type="button" class="glass-pill-btn" id="openDemoBtn">
+                      <span class="live-dot" aria-hidden="true"></span>
+                      Live Demo
+                    </button>
+                    <div class="hero-caption-chip">
+                      <strong id="heroTitle">Bisnis &amp; Toko</strong>
+                      <span id="heroSubtitle">E-Commerce, POS &amp; Pembayaran Otomatis</span>
+                    </div>
+                  </div>
+
+                  <div class="hero-right-pills">
+                    <button type="button" class="glass-pill-btn" data-go-view="studio">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+                      </svg>
+                      3D Studio
+                    </button>
+                    <button type="button" class="glass-pill-btn" id="fullscreenBtn">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/>
+                      </svg>
+                      Full Screen
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- BOTTOM SPLIT: 2x2 COLORED TOGGLES + BAR CHART -->
+              <div class="bento-right-bottom">
+                <!-- 2x2 Module Toggle Cards -->
+                <div class="toggle-grid" id="moduleToggleGrid"></div>
+
+                <!-- Sales & Project Bar Chart Card -->
+                <article class="dash-card card-chart">
+                  <div>
+                    <div class="chart-head">
+                      <h3><span>⚡</span> Statistik Penjualan</h3>
+                      <select id="chartRangeSelect" class="chart-select" aria-label="Pilih rentang grafik">
+                        <option value="bulan">7 Bulan</option>
+                        <option value="kategori">Kategori</option>
+                        <option value="minggu">Minggu Ini</option>
+                      </select>
+                    </div>
+                    <div class="chart-kpi-row">
+                      <div class="chart-kpi-big"><span id="chartTotal">148</span><small id="chartUnit">Proyek</small></div>
+                      <div class="chart-delta" id="chartDelta">↑ 34% vs kuartal lalu</div>
+                    </div>
+                  </div>
+                  <div class="bars-stage" id="barsStage" role="img" aria-label="Grafik batang penjualan NDRComp"></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW 2: KATALOG 7 LAYANAN ========== -->
+        <section id="view-layanan" class="view-panel" aria-label="Katalog Lengkap Layanan NDRComp">
+          <div class="section-header">
+            <div>
+              <h2>Katalog Aplikasi Web Profesional</h2>
+              <p>Solusi digital modern berkecepatan tinggi, responsif di semua perangkat, dan dilengkapi proteksi keamanan berlapis oleh tim NDRComp.</p>
+            </div>
+            <div class="filter-pills" id="catalogFilters"></div>
+          </div>
+          <div class="services-grid" id="servicesCatalogGrid"></div>
+        </section>
+
+        <!-- ========== VIEW 3: 3D STUDIO SHOWCASE ========== -->
+        <section id="view-studio" class="view-panel" aria-label="Galeri Interaktif 3D NDRComp">
+          <div class="section-header">
+            <div>
+              <h2>NDRComp 3D Concept Studio</h2>
+              <p>Gerakkan kursor pada visual 3D untuk efek kedalaman parallax real-time, lalu atur pencahayaan dan sudut pandang studio.</p>
+            </div>
+          </div>
+
+          <div class="dash-card studio-hero-box">
+            <div class="studio-canvas-wrap" id="studioStageBox">
+              <img id="studioMainImg" class="hero-3d-image visible" alt="Preview 3D Studio NDRComp">
+              <canvas id="studioFxCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+            </div>
+            <div class="studio-controls-panel">
+              <div>
+                <span class="tag-pill tag-pill--hot" id="studioCategoryTag">Bisnis &amp; Toko</span>
+                <h3 id="studioTitle" style="font-size:1.3rem;margin-top:8px;">E-Commerce &amp; Modern Retail</h3>
+                <p id="studioDesc" style="font-size:0.84rem;color:var(--text-secondary);margin-top:6px;"></p>
+              </div>
+
+              <div class="control-group">
+                <label><span>Kedalaman Parallax 3D</span><span id="studioTiltVal">12°</span></label>
+                <input type="range" id="studioTiltRange" min="0" max="24" value="12">
+              </div>
+
+              <div class="control-group">
+                <label><span>Zoom &amp; Glow Studio</span><span id="studioZoomVal">105%</span></label>
+                <input type="range" id="studioZoomRange" min="100" max="125" value="105">
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary" id="studioOrderBtn">Pesan Konsep Ini</button>
+                <button type="button" class="btn-ghost" id="studioModalBtn">Lihat Spesifikasi</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-thumbs" id="studioThumbGrid"></div>
+        </section>
+
+        <!-- ========== VIEW 4: ANALITIK PENJUALAN ========== -->
+        <section id="view-analitik" class="view-panel" aria-label="Analitik Penjualan NDRComp">
+          <div class="section-header">
+            <div>
+              <h2>Analitik Penjualan &amp; Performa</h2>
+              <p>Ringkasan pertumbuhan proyek, kepuasan klien, dan distribusi permintaan layanan aplikasi web NDRComp.</p>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <article class="dash-card tilt-card kpi-tile kpi-tile--amber">
+              <small>Total Proyek Selesai</small>
+              <strong>148</strong>
+              <span>↑ 34% YoY</span>
+            </article>
+            <article class="dash-card tilt-card kpi-tile kpi-tile--emerald">
+              <small>Skor Kecepatan Rata-rata</small>
+              <strong>97.8</strong>
+              <span>Core Web Vitals Hijau</span>
+            </article>
+            <article class="dash-card tilt-card kpi-tile kpi-tile--teal">
+              <small>Klien Repeat Order</small>
+              <strong>68%</strong>
+              <span>Retensi Tinggi</span>
+            </article>
+            <article class="dash-card tilt-card kpi-tile kpi-tile--violet">
+              <small>Rata-rata Waktu Rilis</small>
+              <strong>14 Hari</strong>
+              <span>Agile Delivery</span>
+            </article>
+          </div>
+
+          <div class="analytics-grid">
+            <article class="dash-card analytics-card">
+              <h3 style="margin-bottom:6px;">Distribusi Permintaan per Kategori</h3>
+              <p style="font-size:0.8rem;color:var(--text-muted);">Persentase proyek aktif selama 12 bulan terakhir</p>
+              <div id="categoryBarsContainer"></div>
+            </article>
+
+            <article class="dash-card analytics-card">
+              <h3 style="margin-bottom:8px;">Standar Teknis NDRComp</h3>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">Setiap proyek dikirim dengan fondasi siap produksi</p>
+              <ul class="feature-list">
+                <li>Arsitektur modular ringan &amp; waktu muat &lt; 1 detik</li>
+                <li>Desain mobile-first responsif &amp; aksesibilitas WCAG</li>
+                <li>Integrasi Payment Gateway, WhatsApp &amp; REST API</li>
+                <li>SEO Teknis, Schema.org &amp; Analytics siap pakai</li>
+                <li>Garansi maintenance &amp; panduan operasional penuh</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========== VIEW 5: KEAMANAN & KECEPATAN ========== -->
+        <section id="view-keamanan" class="view-panel" aria-label="Standar Keamanan dan Kecepatan NDRComp">
+          <div class="section-header">
+            <div>
+              <h2>Keamanan Berlapis &amp; Kecepatan Tinggi</h2>
+              <p>Dirancang dengan prinsip Security-by-Design agar data bisnis, transaksi, dan kredensial pengguna tetap terlindungi.</p>
+            </div>
+          </div>
+
+          <div class="security-grid">
+            <article class="dash-card tilt-card sec-card">
+              <span class="head-icon head-icon--emerald">🔐</span>
+              <h4>Enkripsi HTTPS &amp; TLS 1.3</h4>
+              <p>Semua lalu lintas data dienkripsi end-to-end dengan HSTS serta manajemen sertifikat otomatis tanpa downtime.</p>
+            </article>
+            <article class="dash-card tilt-card sec-card">
+              <span class="head-icon head-icon--amber">🧱</span>
+              <h4>Strict CSP &amp; Anti-XSS</h4>
+              <p>Penerapan Content Security Policy ketat, sanitasi input sisi klien &amp; server, serta rendering DOM aman dari injeksi.</p>
+            </article>
+            <article class="dash-card tilt-card sec-card">
+              <span class="head-icon head-icon--emerald">🛡️</span>
+              <h4>WAF &amp; Proteksi DDoS</h4>
+              <p>Firewall aplikasi web, rate limiting pintar, dan mitigasi bot otomatis untuk menjaga stabilitas jam sibuk.</p>
+            </article>
+            <article class="dash-card tilt-card sec-card">
+              <span class="head-icon head-icon--amber">⚡</span>
+              <h4>Optimasi Edge &amp; Cache</h4>
+              <p>Kompresi aset modern, lazy-loading visual 3D, dan caching cerdas untuk menghasilkan skor Lighthouse 95+.</p>
+            </article>
+            <article class="dash-card tilt-card sec-card">
+              <span class="head-icon head-icon--emerald">🔑</span>
+              <h4>RBAC &amp; Audit Log</h4>
+              <p>Kontrol hak akses berbasis peran (Admin, Kasir, Editor, Klien) dengan pencatatan aktivitas real-time.</p>
+            </article>
+            <article class="dash-card tilt-card sec-card">
+              <span class="head-icon head-icon--amber">💾</span>
+              <h4>Backup Otomatis Terjadwal</h4>
+              <p>Cadangan database harian terenkripsi dengan prosedur pemulihan cepat untuk kontinuitas operasional bisnis.</p>
+            </article>
+          </div>
+
+          <article class="dash-card sec-scanner">
+            <div>
+              <h3>Simulasi Pemeriksaan Keamanan Dashboard Ini</h3>
+              <p style="font-size:0.82rem;color:var(--text-secondary);">Verifikasi langsung header keamanan, CSP, dan performa lokal sesi Anda.</p>
+            </div>
+            <button type="button" class="btn-primary" id="runAuditBtn">Jalankan Audit Cepat</button>
+            <div class="scan-output" id="scanOutput">Klik "Jalankan Audit Cepat" untuk memeriksa status keamanan &amp; integritas runtime.</div>
+          </article>
+        </section>
+
+        <!-- ========== VIEW 6: KONSULTASI & ESTIMASI ORDER ========== -->
+        <section id="view-konsultasi" class="view-panel" aria-label="Formulir Konsultasi dan Estimasi Proyek NDRComp">
+          <div class="section-header">
+            <div>
+              <h2>Kalkulator &amp; Pemesanan Aplikasi Web</h2>
+              <p>Pilih kategori aplikasi, skala proyek, dan modul tambahan untuk mendapatkan ringkasan estimasi instan dari NDRComp.</p>
+            </div>
+          </div>
+
+          <div class="order-layout">
+            <form class="dash-card order-card" id="orderForm" novalidate>
+              <h3>Detail Kebutuhan Proyek</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="orderName">Nama Lengkap / Instansi *</label>
+                  <input id="orderName" type="text" maxlength="80" placeholder="Contoh: Budi Santoso / PT Maju Jaya" required>
+                </div>
+                <div class="field">
+                  <label for="orderContact">WhatsApp / Email *</label>
+                  <input id="orderContact" type="text" maxlength="80" placeholder="Contoh: 0812-3456-7890" required>
+                </div>
+                <div class="field">
+                  <label for="orderCategory">Kategori Aplikasi Web</label>
+                  <select id="orderCategory"></select>
+                </div>
+                <div class="field">
+                  <label for="orderTier">Skala Paket</label>
+                  <select id="orderTier">
+                    <option value="0">Starter (Esensial &amp; Cepat)</option>
+                    <option value="1" selected>Pro (Bisnis &amp; Interaktif)</option>
+                    <option value="2">Enterprise (Skala Besar &amp; Integrasi)</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label>Modul Tambahan (Opsional)</label>
+                  <div class="addon-chips" id="orderAddons"></div>
+                </div>
+                <div class="field field--full">
+                  <label for="orderNotes">Catatan / Fitur Khusus</label>
+                  <textarea id="orderNotes" rows="3" maxlength="500" placeholder="Ceritakan alur kerja, jumlah pengguna, atau referensi aplikasi yang diinginkan..."></textarea>
+                </div>
+                <!-- Honeypot anti-bot trap (hidden from real users) -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="companyWebsiteTrap">Website</label>
+                  <input id="companyWebsiteTrap" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+                <button type="submit" class="btn-wa">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.37-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.23 1.6 1.99 1.1.98 2.03 1.29 2.32 1.43.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                  </svg>
+                  Kirim Order via WhatsApp
+                </button>
+                <button type="button" class="btn-ghost" id="copyBriefBtn">Salin Ringkasan</button>
+              </div>
+            </form>
+
+            <aside class="dash-card order-card">
+              <div class="summary-box">
+                <span class="status-pill status-pill--emerald">Estimasi Real-time</span>
+                <h3 style="margin-top:10px;" id="sumCategoryTitle">Bisnis &amp; Toko</h3>
+                <p style="font-size:0.78rem;color:var(--text-secondary);" id="sumTierText">Paket Pro</p>
+
+                <div style="margin-top:12px;">
+                  <div class="summary-row">
+                    <span>Biaya Dasar</span>
+                    <strong id="sumBasePrice">Rp 6,5jt</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Modul Tambahan</span>
+                    <strong id="sumAddonPrice">Rp 0</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Diskon Kuartal (20%)</span>
+                    <strong style="color:var(--emerald-1);" id="sumDiscount">- Rp 1,3jt</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Estimasi Waktu Pengerjaan</span>
+                    <strong id="sumDuration">12 Hari Kerja</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Admin WhatsApp Resmi</span>
+                    <strong style="color:var(--emerald-1);">0813-8744-6110</strong>
+                  </div>
+                </div>
+
+                <div class="summary-total">
+                  <span>Total Estimasi</span>
+                  <strong id="sumFinalPrice">Rp 5,2jt</strong>
+                </div>
+              </div>
+
+              <div id="orderConfirmation" style="margin-top:14px;display:none;" class="scan-output"></div>
+              <a id="waDirectOrderLink" class="btn-wa wa-fallback-link" href="https://wa.me/6281387446110" target="_blank" rel="noopener noreferrer" style="display:none;margin-top:12px;width:100%;justify-content:center;text-decoration:none;">
+                Buka Chat WhatsApp 0813-8744-6110 →
+              </a>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== AMBIENT FOOTER BAR ==================== -->
+    <footer class="ambient-footer">
+      <div class="footer-left">
+        <img src="assets/logo-n.svg" alt="NDRComp" width="20" height="20">
+        <span><strong>NDRComp</strong> • Cepat, Modern, Aman &amp; Skalabel</span>
+      </div>
+      <div class="footer-line" aria-hidden="true"></div>
+      <div class="footer-right-group">
+        <span class="device-pill" id="deviceBadgeText">Mendeteksi perangkat...</span>
+        <span>© 2026 NDRComp Digital Engineering</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== DETAIL / DEMO MODAL ==================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="tag-pill tag-pill--hot" id="modalBadge">Live Preview</span>
+          <h3 id="modalTitle" style="font-size:1.35rem;margin-top:6px;">Bisnis &amp; Toko</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Tutup modal">×</button>
+      </div>
+      <div class="modal-canvas-box">
+        <img id="modalImg" class="hero-3d-image visible" alt="Preview 3D detail layanan" style="position:relative;opacity:1;transform:none;">
+      </div>
+      <p id="modalDesc" style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:14px;"></p>
+      <ul class="feature-list" id="modalFeatures" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:18px;"></ul>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid var(--border-subtle);">
+        <div class="price-block">
+          <small>Investasi Mulai Dari</small>
+          <strong id="modalPrice">Rp 4,5jt</strong>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" id="modalCloseSecondary">Tutup</button>
+          <button type="button" class="btn-wa" id="modalWaBtn">Tanya via WA</button>
+          <button type="button" class="btn-primary" id="modalOrderBtn">Lanjut ke Kalkulator</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP ONLINE CHAT WIDGET ==================== -->
+  <div class="wa-widget" id="waWidget" aria-label="Chat Online WhatsApp NDRComp">
+    <div class="wa-chat-card" id="waChatCard" role="dialog" aria-label="Jendela Chat Online WhatsApp">
+      <div class="wa-chat-head">
+        <div class="wa-agent">
+          <span class="wa-agent-avatar">
+            N
+            <span class="wa-online-dot" aria-hidden="true"></span>
+          </span>
+          <div>
+            <strong>NDRComp Support</strong>
+            <span>Online • WA 0813-8744-6110</span>
+          </div>
+        </div>
+        <button type="button" class="wa-close-btn" id="waCloseBtn" aria-label="Tutup chat WhatsApp">×</button>
+      </div>
+
+      <div class="wa-chat-body">
+        <div class="wa-bubble">
+          Halo! 👋 Selamat datang di <strong>NDRComp</strong>. Ada proyek aplikasi web yang ingin didiskusikan atau dipesan hari ini?
+          <small>Tim Online • Balas Cepat</small>
+        </div>
+        <div class="wa-quick-label">Pilih topik cepat:</div>
+        <div class="wa-quick-chips" id="waQuickChips">
+          <button type="button" class="wa-chip" data-wa-msg="Halo NDRComp, saya ingin konsultasi pembuatan aplikasi Bisnis & Toko.">🛍️ Bisnis &amp; Toko</button>
+          <button type="button" class="wa-chip" data-wa-msg="Halo NDRComp, saya tertarik aplikasi booking Hotel & Villa.">🏨 Hotel &amp; Villa</button>
+          <button type="button" class="wa-chip" data-wa-msg="Halo NDRComp, saya ingin sistem QR Menu & Restoran/Cafe.">☕ Restoran &amp; Cafe</button>
+          <button type="button" class="wa-chip" data-wa-msg="Halo NDRComp, saya butuh Aplikasi Web Custom / Company Profile.">⚙️ Web Custom</button>
+        </div>
+      </div>
+
+      <form class="wa-chat-form" id="waChatForm" novalidate>
+        <input id="waChatInput" type="text" maxlength="320" placeholder="Tulis pesan untuk admin WA..." aria-label="Pesan WhatsApp">
+        <button type="submit" class="wa-send-btn" aria-label="Kirim pesan ke WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="wa-fab" id="waFabBtn" aria-expanded="false" aria-controls="waChatCard" aria-label="Buka Chat Online WhatsApp NDRComp">
+      <span class="wa-fab-pulse" aria-hidden="true"></span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.37-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.23 1.6 1.99 1.1.98 2.03 1.29 2.32 1.43.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+      <span class="wa-fab-label">Chat Online</span>
+      <span class="wa-fab-badge" id="waUnreadBadge">1</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/security-device.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

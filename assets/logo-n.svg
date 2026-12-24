@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="NDRComp Logo N">
+  <defs>
+    <linearGradient id="ndrGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffb067"/>
+      <stop offset="52%" stop-color="#ff7a2f"/>
+      <stop offset="100%" stop-color="#e24f14"/>
+    </linearGradient>
+    <linearGradient id="ndrSlash" x1="18" y1="12" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd5a6"/>
+      <stop offset="100%" stop-color="#ff7f36"/>
+    </linearGradient>
+    <filter id="ndrGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#0d1724" stroke="url(#ndrGrad)" stroke-opacity="0.38" stroke-width="1.5"/>
+  <g filter="url(#ndrGlow)">
+    <!-- Left pillar of N -->
+    <path d="M18 47V18.5C18 16.57 19.57 15 21.5 15H24C25.3 15 26.5 15.72 27.1 16.88L27.2 17.08L25.5 47C25.5 48.1 24.6 49 23.5 49H20C18.9 49 18 48.1 18 47Z" fill="url(#ndrGrad)"/>
+    <!-- Right pillar of N -->
+    <path d="M38.5 17C38.5 15.9 39.4 15 40.5 15H44C45.1 15 46 15.9 46 17V45.5C46 47.43 44.43 49 42.5 49H40.2C38.9 49 37.7 48.28 37.1 47.12L36.9 46.72L38.5 17Z" fill="url(#ndrGrad)"/>
+    <!-- Dynamic diagonal ribbon of N -->
+    <path d="M19.8 16.5C21.1 14.8 23.6 14.7 25.1 16.2L44.2 46.2C45.3 47.8 44.1 49.5 42.2 49.5C40.7 49.5 39.3 48.7 38.5 47.4L19.6 19.2C18.8 18.1 19.1 17.2 19.8 16.5Z" fill="url(#ndrSlash)"/>
+    <!-- Tech spark node -->
+    <circle cx="46.5" cy="14.5" r="2.6" fill="#2bd6a3"/>
+  </g>
+</svg>
