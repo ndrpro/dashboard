@@ -2359,7 +2359,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 6px 2px;
+  padding: 10px 168px 2px 6px;
   font-size: 0.78rem;
   color: var(--text-muted);
 }
@@ -3052,6 +3052,54 @@ html[data-input="touch"] .dial-btn {
   }
 }
 
+@media (max-width: 640px) {
+  .side-rail {
+    position: fixed;
+    top: auto;
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 100;
+    flex-direction: row;
+    justify-content: space-around;
+    overflow-x: hidden;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 22px;
+    background: rgba(11, 20, 32, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+  }
+  .nav-item {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    min-height: 50px;
+    padding: 4px 2px;
+    border-radius: 14px;
+    gap: 3px;
+  }
+  .nav-item svg {
+    width: 19px;
+    height: 19px;
+  }
+  .nav-item span {
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+  .wa-widget {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    right: max(12px, env(safe-area-inset-right));
+  }
+  .wa-fab {
+    height: 48px;
+    padding: 0 14px;
+  }
+  .wa-fab-label {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   .app-shell {
     padding: 12px;
@@ -3089,6 +3137,7 @@ html[data-input="touch"] .dial-btn {
   .ambient-footer {
     flex-direction: column;
     align-items: flex-start;
+    padding-right: 6px;
   }
   .footer-line {
     width: 100%;
