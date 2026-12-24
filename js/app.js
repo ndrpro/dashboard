@@ -200,7 +200,7 @@ function selectHeroService(idx) {
           createEl('span', { text: node.label }),
         ]
       );
-      chip.addEventListener('click', () => openServiceModal(svc.id));
+      chip.addEventListener('click', () => openServiceModal(svc.id, chip));
       (i < 2 ? leftCol : rightCol).appendChild(chip);
     });
   }
@@ -466,7 +466,7 @@ function renderServicesCatalog() {
       text: 'Detail',
       attrs: { type: 'button' },
     });
-    detailBtn.addEventListener('click', () => openServiceModal(svc.id));
+    detailBtn.addEventListener('click', () => openServiceModal(svc.id, card));
 
     const orderBtn = createEl('button', {
       className: 'btn-primary',
@@ -571,9 +571,9 @@ function renderAnalyticsBars() {
 }
 
 // ============================================================================
-// MODAL DETAIL
+// MODAL DETAIL (with Shared Element FLIP Magic Move transition)
 // ============================================================================
-function openServiceModal(serviceId) {
+function openServiceModal(serviceId, sourceEl = null) {
   const svc = SERVICES.find((s) => s.id === serviceId) || SERVICES[0];
   state.modalServiceId = svc.id;
   document.getElementById('modalBadge').textContent = `${svc.icon} ${svc.shortLabel}`;
@@ -584,7 +584,11 @@ function openServiceModal(serviceId) {
 
   const ul = document.getElementById('modalFeatures');
   ul.replaceChildren(...svc.features.map((f) => createEl('li', { text: f })));
-  document.getElementById('detailModal').classList.add('open');
+  const modal = document.getElementById('detailModal');
+  modal.classList.add('open');
+  if (window.NDRFX?.playFlipModalOpen && sourceEl) {
+    requestAnimationFrame(() => window.NDRFX.playFlipModalOpen(modal, sourceEl));
+  }
 }
 
 function closeServiceModal() {
@@ -877,29 +881,8 @@ function initModernInteractions() {
 }
 
 // ============================================================================
-// SECURITY AUDIT SIMULATOR (Powered by NDRSecurity Runtime Checks)
+// SECURITY NOTICE: Runtime hardening remains active in js/security-device.js
 // ============================================================================
-function initSecurityAudit() {
-  const btn = document.getElementById('runAuditBtn');
-  const out = document.getElementById('scanOutput');
-  if (!btn || !out) return;
-
-  btn.addEventListener('click', () => {
-    const report = Security.runSecurityCheck();
-    const lines = report.checks.map((c) => `${c.ok ? '[OK]' : '[!]'} ${c.text}`);
-    lines.push(`✓ Skor Integritas Runtime NDRComp: ${report.score}/100 (Header produksi siap di _headers)`);
-    out.textContent = 'Menjalankan pemeriksaan keamanan & perangkat...';
-    let idx = 0;
-    const step = setInterval(() => {
-      idx += 1;
-      out.textContent = lines.slice(0, idx).join('\n');
-      if (idx >= lines.length) {
-        clearInterval(step);
-        showToast(`Audit keamanan selesai: ${report.score}/100`);
-      }
-    }, 170);
-  });
-}
 
 // ============================================================================
 // FLOATING ONLINE WHATSAPP CHAT WIDGET (Auto-opens on dashboard visit)
@@ -1051,8 +1034,8 @@ function init() {
     applyDepthSlider(78);
     showToast('Pencahayaan 3D direset ke 78%');
   });
-  document.getElementById('holoHubBtn')?.addEventListener('click', () => openServiceModal(SERVICES[state.activeServiceIdx].id));
-  document.getElementById('openDemoBtn')?.addEventListener('click', () => openServiceModal(SERVICES[state.activeServiceIdx].id));
+  document.getElementById('holoHubBtn')?.addEventListener('click', (e) => openServiceModal(SERVICES[state.activeServiceIdx].id, e.currentTarget));
+  document.getElementById('openDemoBtn')?.addEventListener('click', (e) => openServiceModal(SERVICES[state.activeServiceIdx].id, e.currentTarget));
 
   // Fullscreen toggle
   document.getElementById('fullscreenBtn')?.addEventListener('click', async () => {
@@ -1109,9 +1092,8 @@ function init() {
   document.getElementById('studioOrderBtn')?.addEventListener('click', () => jumpToOrder(SERVICES[state.studioIdx].id));
   document.getElementById('studioModalBtn')?.addEventListener('click', () => openServiceModal(SERVICES[state.studioIdx].id));
 
-  // Analytics & Security
+  // Analytics
   renderAnalyticsBars();
-  initSecurityAudit();
 
   // Order calculator form -> Secured validation + direct WhatsApp 081387446110
   initOrderForm();
@@ -1202,6 +1184,13 @@ function init() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeServiceModal();
+  });
+
+  // Expose safe read-only action bridge for Command Palette (Ctrl+K)
+  window.NDRAppActions = Object.freeze({
+    switchView,
+    openService: (id) => openServiceModal(id),
+    toast: showToast,
   });
 
   // Search, WhatsApp Online Widget, particles, tilt & resize

@@ -2527,6 +2527,517 @@ body {
 }
 
 /* ==========================================================================
+   HIGH-IMPACT FX: BORDER SPOTLIGHT, 3D GLARE, GLOBE, MORPH CHART,
+   MILESTONE CONFETTI & COMMAND PALETTE (Ctrl+K / Cmd+K)
+   ========================================================================== */
+
+/* Real-time Cursor Border Spotlight (true 1.5px glowing hairline border mask) */
+.dash-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(255, 165, 92, 0.92),
+    rgba(75, 240, 184, 0.52) 42%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.28s ease;
+}
+
+.dash-card:hover::before {
+  opacity: 1;
+}
+
+/* 3D Perspective Tilt Glare Sheen */
+.card-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+  opacity: var(--glare-o, 0);
+  background: radial-gradient(
+    320px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.04) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 0.35s ease;
+}
+
+/* Ambient Mesh Aura behind main charts */
+.chart-ambient-mesh {
+  position: absolute;
+  inset: -40px auto auto -30px;
+  width: 280px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(75, 240, 184, 0.22), rgba(255, 126, 51, 0.14) 55%, transparent 75%);
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbDrift 14s ease-in-out infinite alternate;
+}
+
+.chart-ambient-mesh--violet {
+  left: auto;
+  right: -30px;
+  background: radial-gradient(circle, rgba(91, 224, 255, 0.22), rgba(177, 151, 252, 0.2) 55%, transparent 75%);
+}
+
+/* Mini Live Globe trigger & Target Harian Gamification Strip */
+.mini-globe-btn {
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(75, 240, 184, 0.35);
+  background: rgba(43, 214, 163, 0.12);
+  color: var(--emerald-1);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mini-globe-btn:hover {
+  background: rgba(43, 214, 163, 0.24);
+  transform: translateY(-1px);
+}
+
+.target-strip {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.target-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.target-celebrate-btn {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 179, 110, 0.38);
+  background: rgba(255, 126, 51, 0.16);
+  color: var(--amber-1);
+  font-family: inherit;
+  font-size: 0.67rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background 0.2s ease;
+}
+
+.target-celebrate-btn:hover {
+  background: rgba(255, 126, 51, 0.32);
+  transform: scale(1.05);
+}
+
+.target-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.target-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--emerald-2), var(--amber-1));
+  transition: width 0.65s var(--ease-spring);
+}
+
+.target-fill.is-complete {
+  background: linear-gradient(90deg, #4bf0b8, #ffe066, #ff7e33);
+  box-shadow: 0 0 14px rgba(255, 200, 92, 0.65);
+}
+
+.milestone-glow {
+  border-color: rgba(255, 200, 92, 0.72) !important;
+  box-shadow: 0 0 42px rgba(255, 165, 92, 0.36), 0 0 22px rgba(75, 240, 184, 0.28) !important;
+}
+
+/* Confetti Overlay Canvas */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 260;
+}
+
+/* High-Impact Analytics Row: Live 3D Globe + Morphing Chart */
+.fx-analytics-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.globe-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.95fr) minmax(0, 1.05fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.globe-canvas-box {
+  position: relative;
+  height: 224px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.globe-canvas-box:active {
+  cursor: grabbing;
+}
+
+.globe-canvas-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.globe-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 224px;
+  overflow: hidden;
+}
+
+.globe-tx-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.75rem;
+  animation: viewEnter 0.35s var(--ease-spring) both;
+}
+
+.globe-tx-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.globe-tx-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.globe-tx-info strong {
+  display: block;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.globe-tx-info span {
+  display: block;
+  font-size: 0.67rem;
+  color: var(--text-muted);
+}
+
+.globe-tx-item em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--emerald-1);
+  white-space: nowrap;
+}
+
+/* Morphing Glowing SVG Line Chart */
+.morph-svg-wrap {
+  margin-top: 12px;
+}
+
+.morph-svg {
+  width: 100%;
+  height: 196px;
+  display: block;
+  overflow: visible;
+}
+
+.morph-dot {
+  fill: #0d1a29;
+  stroke: #4bf0b8;
+  stroke-width: 2.2;
+}
+
+.morph-dot--peak {
+  fill: #ffffff;
+  stroke: #5be0ff;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 8px rgba(91, 224, 255, 0.85));
+}
+
+.morph-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Command Palette Trigger Hint in Search Bar */
+.cmd-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.64rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.cmd-hint-btn:hover {
+  border-color: var(--border-amber);
+  color: var(--text-primary);
+  background: rgba(255, 126, 51, 0.14);
+}
+
+.cmd-hint-btn kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+}
+
+/* Command Palette Centered Overlay */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(14vh, 110px) 16px 20px;
+  background: rgba(3, 8, 14, 0.64);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.cmd-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.cmd-dialog {
+  width: min(600px, 100%);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(16, 30, 46, 0.96), rgba(9, 18, 29, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 126, 51, 0.14);
+  overflow: hidden;
+  transform: scale(0.93) translateY(-10px);
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.cmd-backdrop.open .cmd-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cmd-input-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.cmd-esc-btn {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cmd-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cmd-item.active,
+.cmd-item:hover {
+  background: linear-gradient(90deg, rgba(255, 126, 51, 0.2), rgba(75, 240, 184, 0.12));
+}
+
+.cmd-item-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cmd-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cmd-item-body strong {
+  display: block;
+  font-size: 0.84rem;
+}
+
+.cmd-item-body small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cmd-enter {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cmd-empty {
+  padding: 22px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.cmd-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 16px;
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+/* Light Mode Overrides for New FX Elements */
+html[data-theme="light"] .globe-tx-item {
+  background: rgba(16, 32, 51, 0.04);
+  border-color: rgba(16, 32, 51, 0.08);
+}
+html[data-theme="light"] .globe-tx-item em {
+  color: #0b8a60;
+}
+html[data-theme="light"] .target-strip {
+  border-top-color: rgba(16, 32, 51, 0.1);
+}
+html[data-theme="light"] .target-track {
+  background: rgba(16, 32, 51, 0.1);
+}
+html[data-theme="light"] .target-celebrate-btn {
+  color: #c2460c;
+  background: rgba(255, 126, 51, 0.14);
+}
+html[data-theme="light"] .mini-globe-btn {
+  color: #0a7a54;
+  background: rgba(16, 175, 120, 0.12);
+}
+html[data-theme="light"] .morph-dot {
+  fill: #ffffff;
+}
+html[data-theme="light"] .cmd-dialog {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(16, 32, 51, 0.14);
+  box-shadow: 0 32px 84px rgba(17, 38, 66, 0.24);
+}
+html[data-theme="light"] .cmd-input-row,
+html[data-theme="light"] .cmd-foot {
+  border-color: rgba(16, 32, 51, 0.1);
+}
+html[data-theme="light"] .cmd-foot {
+  background: rgba(16, 32, 51, 0.03);
+}
+html[data-theme="light"] .cmd-item-ico {
+  background: rgba(16, 32, 51, 0.06);
+}
+html[data-theme="light"] .cmd-hint-btn {
+  background: rgba(16, 32, 51, 0.05);
+}
+
+/* Responsive adjustments for new FX widgets */
+@media (max-width: 1180px) {
+  .fx-analytics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .globe-layout {
+    grid-template-columns: 1fr;
+  }
+  .cmd-hint-btn {
+    display: none;
+  }
+  .card-glare {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    THEME TOGGLE BUTTON (SUN / MOON ANIMATION)
    ========================================================================== */
 .theme-toggle-btn {

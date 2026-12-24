@@ -30,7 +30,7 @@
         </span>
         <span class="brand-text">
           <h1>NDRComp</h1>
-          <p>Web Apps, Simplified</p>
+          <p>Web Apps</p>
         </span>
       </button>
 
@@ -40,7 +40,10 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20l-3.5-3.5"></path>
           </svg>
-          <input id="globalSearch" type="search" placeholder="Cari layanan, fitur, hotel, toko, custom app..." autocomplete="off" aria-label="Cari layanan NDRComp">
+          <input id="globalSearch" type="search" placeholder="Cari layanan, fitur, invoice..." autocomplete="off" aria-label="Cari layanan NDRComp">
+          <button type="button" class="cmd-hint-btn" id="cmdOpenHint" title="Buka Command Palette (Ctrl+K)" aria-label="Buka Command Palette">
+            <kbd>Ctrl</kbd><kbd>K</kbd>
+          </button>
           <button type="button" class="search-filter-btn" id="quickCatalogBtn" title="Buka semua layanan" aria-label="Filter layanan">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M4 6h16M7 12h10M10 18h4"></path>
@@ -400,22 +403,35 @@
                 <div class="toggle-grid" id="moduleToggleGrid"></div>
 
                 <!-- Sales & Project Bar Chart Card -->
-                <article class="dash-card card-chart">
-                  <div>
+                <article class="dash-card card-chart" id="salesChartCard">
+                  <span class="chart-ambient-mesh" aria-hidden="true"></span>
+                  <div style="position:relative;z-index:1;">
                     <div class="chart-head">
                       <h3><span>⚡</span> Statistik Penjualan</h3>
-                      <select id="chartRangeSelect" class="chart-select" aria-label="Pilih rentang grafik">
-                        <option value="bulan">7 Bulan</option>
-                        <option value="kategori">Kategori</option>
-                        <option value="minggu">Minggu Ini</option>
-                      </select>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <button type="button" class="mini-globe-btn" data-go-view="analitik" title="Lihat Analitik Penjualan">Analitik</button>
+                        <select id="chartRangeSelect" class="chart-select" aria-label="Pilih rentang grafik">
+                          <option value="bulan">7 Bulan</option>
+                          <option value="kategori">Kategori</option>
+                          <option value="minggu">Minggu Ini</option>
+                        </select>
+                      </div>
                     </div>
                     <div class="chart-kpi-row">
                       <div class="chart-kpi-big"><span id="chartTotal">148</span><small id="chartUnit">Proyek</small></div>
                       <div class="chart-delta" id="chartDelta">↑ 34% vs kuartal lalu</div>
                     </div>
                   </div>
-                  <div class="bars-stage" id="barsStage" role="img" aria-label="Grafik batang penjualan NDRComp"></div>
+                  <div class="bars-stage" id="barsStage" role="img" aria-label="Grafik batang penjualan NDRComp" style="position:relative;z-index:1;"></div>
+                  <div class="target-strip" style="position:relative;z-index:1;">
+                    <div class="target-top">
+                      <span id="dailyTargetLabel">Target Harian: 94%</span>
+                      <button type="button" class="target-celebrate-btn" id="celebrateTargetBtn">🎉 Capai 100%</button>
+                    </div>
+                    <div class="target-track">
+                      <div class="target-fill" id="dailyTargetFill" style="width:94%;"></div>
+                    </div>
+                  </div>
                 </article>
               </div>
             </div>
@@ -569,15 +585,6 @@
               <p>Cadangan database harian terenkripsi dengan prosedur pemulihan cepat untuk kontinuitas operasional bisnis.</p>
             </article>
           </div>
-
-          <article class="dash-card sec-scanner">
-            <div>
-              <h3>Simulasi Pemeriksaan Keamanan Dashboard Ini</h3>
-              <p style="font-size:0.82rem;color:var(--text-secondary);">Verifikasi langsung header keamanan, CSP, dan performa lokal sesi Anda.</p>
-            </div>
-            <button type="button" class="btn-primary" id="runAuditBtn">Jalankan Audit Cepat</button>
-            <div class="scan-output" id="scanOutput">Klik "Jalankan Audit Cepat" untuk memeriksa status keamanan &amp; integritas runtime.</div>
-          </article>
         </section>
 
         <!-- ========== VIEW 6: KONSULTASI & ESTIMASI ORDER ========== -->
@@ -777,11 +784,31 @@
     </button>
   </div>
 
+  <!-- ==================== COMMAND PALETTE (Ctrl+K / Cmd+K) ==================== -->
+  <div class="cmd-backdrop" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Command Palette NDRComp">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="cmdInput" type="search" maxlength="100" placeholder="Lompat ke laporan, layanan, tema, atau cari invoice (INV-2026-104)..." autocomplete="off">
+        <button type="button" class="cmd-esc-btn" id="cmdCloseBtn" aria-label="Tutup Command Palette">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-foot">
+        <span>↑↓ Navigasi • ↵ Buka • Esc Tutup</span>
+        <span>NDRComp Quick Jump</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/security-device.js" defer></script>
   <script src="js/data.js" defer></script>
+  <script src="js/fx-engine.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>
